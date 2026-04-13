@@ -1,0 +1,1 @@
+Um projeto com simulação do Integra para realização de experimentos e testes com novas funcionalidades de automatização dos processos conduzidos neste sistema, além de novos processos com inteligência artificial. Soluções dedicadas ao projeto com a CAUD para melhoria dos processos de planejamento de auditorias.
