@@ -1,0 +1,238 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-br">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Demandas de Fiscaliza&#231;&#227;o - TCE-PR</title>
+
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+    <script src="/Bundle/js/Dependencias?v=LP8mJDJCrqFMXjeBCwHl_FdjTRc13EHY_2-IBplV4R41"></script>
+
+    <script src="/Scripts/UsoGeral.js"></script>
+
+    <script src="/Scripts/temaUsoGeral.js"></script>
+
+
+    <script type="text/javascript">
+        origem = 'Demandas';
+        baseUrl = 'https://integra-hml.tce.pr.gov.br/';
+
+        //Verifica se existem mensagens a serem exibidas e preenche as constantes necessárias
+        //CONST_TIPO_REQUEST = "";
+        //CONST_MENSAGEM_REQUEST = "";
+    </script>
+
+    <script src="/Bundle/js/AceBundle?v=in5nlmnlVEKmXXpRrp8G0wfYbOcO3UOM9TGScgZ4vz41"></script>
+
+    <script src="/Bundle/js/Noty?v=KmCi4q-pxN7QWRV4a5WtHP2AYheu6C22rlHHLyBeMNE1"></script>
+
+
+    <script src="/Bundle/js/Integra?v=7DQ534jI8M5jM9OOSrTMNei3I8OYsmUAvOrHxsZYcso1"></script>
+
+
+    <link href="/Styles/AceTheme/css/CssBundle?v=DXLNj_mNJVGEsyVEZbJX8IrBRtsdtvHzY9cttkvFW0E1" rel="stylesheet"/>
+
+    <link href="/Styles/CssBundleCustom?v=GWvqh54FA3pymFOBZxUl108hqMzpmtDcdmN5clFEy981" rel="stylesheet"/>
+
+    <link href="/Styles/CssBundleTemaTC?v=wUUsQsT-Wx3PeUViGIAiWBH9jyHFIU_vzdtY-3jOgFA1" rel="stylesheet"/>
+
+    <link href="/Styles/PluginBundle?v=E5UOdh2_nefJQwQCNhFPWpunzQQAsLgeqWvQHHSMh-A1" rel="stylesheet"/>
+
+    <link href="/Styles/CssBundleIntegra?v=4Q_X1CkX63pS1f6JKNYR2IhLaSB_WXryuTOtICOZfOA1" rel="stylesheet"/>
+   
+
+</head>
+<body class="tema-tc no-skin">
+    <div id="navbarTC" class="navbarTC navbar-default">
+        <script type="text/javascript">
+            try { ace.settings.check('navbar', 'fixed') } catch (e) { }
+        </script>
+
+        <div class="navbar-container" id="navbar-container">
+            <button type="button" class="navbar-toggle menu-toggler pull-left" id="menu-toggler" data-target="#sidebar">
+                <span class="sr-only">Toggle sidebar</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+
+            <div class="navbar-header pull-left">
+                <a href="/" class="navbar-brand">
+                    <small>
+                        <i class="fa ico-obras"></i>
+                    </small>
+                </a>
+            </div>
+            <div class="navbar-buttons navbar-header pull-right" role="navigation" id="navbarUsuario">
+                <ul class="nav">
+                    <li class="light-blue">
+                        <a data-toggle="dropdown" href="#" class="dropdown-toggle">
+                            <img class="navbarUser nav-user-photo" src="/Styles/AceTheme/avatars/avatar2.png" alt="avatar" />
+                            <label class="user-info" style="max-width:500px;" id="lblNomeUsuario">ALANDER MENEZES ARANTES DE AVILA - Gestor de Demandas <small>TRIBUNAL DE CONTAS DO ESTADO DO PARAN&#193;</small></label>
+                            <i class="ace-icon fa fa-caret-down"></i>
+                        </a>
+                        <ul class="user-menu dropdown-menu-right dropdown-menu dropdown-blue dropdown-caret dropdown-close">
+                            <li>
+                                <a href="/Home/Logoff">
+                                    <i class="aca-icon fa fa-power-off"></i>
+                                    Sair
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <div id="navbar" class="navbarTClinha navbar-default">
+    </div>
+    <div class="main-container" id="main-container">
+        <script type="text/javascript">
+            try { ace.settings.check('main-container', 'fixed') } catch (e) { }
+        </script>
+        
+        <div id="sidebar" class="sidebar responsive">
+            <script type="text/javascript">
+                try { ace.settings.check('sidebar', 'fixed') } catch (e) { }
+            </script>
+            <ul class="nav nav-list" style="top: 0px;"><li><a href="/"><i class="fa ico-logoTCinza"></i></a></li><li class=""><a href="/Planejamento/Plano" id="PlanosFiscalizacao"><i class="menu-icon fa fa-book"></i><span class="menu-text">Planos de Fiscaliza&#231;&#227;o</span></a><b class="arrow"></b></li><li class="active"><a href="/Demandas/Demandas" id="Demandas"><i class="menu-icon fa fa-inbox"></i><span class="menu-text">Demandas</span></a><b class="arrow"></b></li><li class=""><a href="/Acordao/Acordao" id="Acordao"><i class="menu-icon fa fa-balance-scale"></i><span class="menu-text">Ac&#243;rd&#227;o</span></a><b class="arrow"></b></li><li class=""><a href="/Monitoramento/Planos" id="PlanosMonitoramento"><i class="menu-icon fa fa-clipboard"></i><span class="menu-text">Planos de Monit.</span></a><b class="arrow"></b></li><li class=""><a href="/Monitoramento/Demandas" id="DemandasMonitoramento"><i class="menu-icon fa fa fa-tasks"></i><span class="menu-text">Demandas Monit.</span></a><b class="arrow"></b></li></ul>
+            <div class="sidebar-toggle sidebar-collapse" id="sidebar-collapse">
+                <i class="ace-icon fa fa-angle-double-left" data-icon1="ace-icon fa fa-angle-double-left" data-icon2="ace-icon fa fa-angle-double-right"></i>
+            </div>
+            <script type="text/javascript">
+                try { ace.settings.check('sidebar', 'collapsed') } catch (e) { }
+            </script>
+        </div>
+        <div class="main-content">
+            <div class="main-content-inner">
+                <div class="breadcrumbs" id="breadcrumbs">
+                    <i class="menu-icon fa fa-home" style="display: inline-block; min-width: 30px; margin: 0px -15px 0px 10px; vertical-align: sub; text-align: center; font-size: 22px; font-weight: normal;"></i>
+                    <script type="text/javascript">
+                        try { ace.settings.check('breadcrumbs', 'fixed') } catch (e) { }
+                    </script>
+                    
+    <ul class="breadcrumb">
+                    <li><a href="/">Inicio</a></li>
+                    <li class="active">Demandas</li>
+    </ul>
+
+                </div>
+                <div class="page-content">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            
+
+<div class="row">
+    <div class="col-xs-12">
+        <h2>Demandas de Fiscaliza&#231;&#227;o</h2>
+        <hr>
+    </div>
+</div>
+
+    <div id="GridDemandas" class="tab-pane">
+        <div class="row">
+            <div class="col-xs-12" style="margin-bottom: 30px;">
+                <a href="/Demandas/Demandas/Editar">
+                    <button id="btnNovaDemanda" type="button" class="btn btn-sm btn-primary pull-left" data-toggle="modal">
+                        <i class="ace-icon glyphicon glyphicon-plus white"></i>Nova Demanda
+                    </button>
+                </a>
+
+                
+
+                
+
+                
+            </div>
+            <br>
+        </div>
+    </div>
+    <hr />
+
+<ul class="nav nav-tabs" id="myTab">
+    <li>
+        <a data-toggle="tab" id="aGridMinhasDemandas" href="#gridMinhasDemandas" aria-expanded="true">
+            <h6><strong>Minhas Demandas</strong></h6>
+        </a>
+    </li>
+    <li>
+        <a data-toggle="tab" id="aGridDemandasConcluidas" href="#gridDemandasConcluidas" aria-expanded="true">
+            <h6><strong>Minhas Demandas Concluídas</strong></h6>
+        </a>
+    </li>
+    <li>
+        <a data-toggle="tab" id="aGridDemaisDemandas" href="#gridDemaisDemandas" aria-expanded="true">
+            <h6><strong>Demais Demandas</strong></h6>
+        </a>
+    </li>
+</ul>
+
+<div class="tab-content padding-top-5 padding-left-0 padding-right-0">
+    <div id="gridMinhasDemandas" class="tab-pane fade margin-top-20">
+        <div class="panel panel-default panel-ajax" data-carregarAuto="true" data-url="/Demandas/Demandas/GridMinhasDemandas" id="c849f896-f096-46ba-bf00-914b705adafd"><div class="panel-heading"><h2 class="panel-title">Demandas</h2></div><div class="panel-body"><span><img src="/Styles/images/imagem_carregamento.gif" height="20" style="vertical-align:bottom; margin-right:5px;" />Carregando</span></div></div>
+    </div>
+    <div id="gridDemaisDemandas" class="tab-pane fade margin-top-20">
+        <div class="panel panel-default panel-ajax" data-carregarAuto="true" data-url="/Demandas/Demandas/GridOutrasDemandas" id="5beac9c2-e656-489f-8f2d-70b46dd54eb7"><div class="panel-heading"><h2 class="panel-title">Demais Demandas</h2></div><div class="panel-body"><span><img src="/Styles/images/imagem_carregamento.gif" height="20" style="vertical-align:bottom; margin-right:5px;" />Carregando</span></div></div>
+    </div>
+    <div id="gridDemandasConcluidas" class="tab-pane fade margin-top-20">
+        <div class="panel panel-default panel-ajax" data-carregarAuto="true" data-url="/Demandas/Demandas/GridDemandasConcluidas" id="077568ab-7001-4530-91cb-128746d74e54"><div class="panel-heading"><h2 class="panel-title">Demandas Concluidas</h2></div><div class="panel-body"><span><img src="/Styles/images/imagem_carregamento.gif" height="20" style="vertical-align:bottom; margin-right:5px;" />Carregando</span></div></div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="Modal" data-keyboard="false" data-backdrop="static">
+        <div class="modal-result">
+
+        </div>
+    </div>
+    <!-- FIM Modal -->
+</div>
+
+<script>
+    $('#aGridMinhasDemandas').tab('show');
+
+    $(document).on('click', 'a[confirm-delete-demanda]', function (e) {
+        var htmlResultado = {
+            divResultadoGrid: null
+        }
+
+        confirmDelete(this, '/Demandas/Demandas/Remover', '/Demandas/Demandas/GridMinhasDemandas', htmlResultado, null, false, null, null, 'Demanda');
+    });
+</script>
+                        </div>
+                    </div>
+                    <!-- Modal de spinner de carregamento enquanto o ajax executa (usado em integraScripts.js) -->
+                    <div class="modal fade ajax-loading-spinner" data-keyboard="false" data-backdrop="static">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-body">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Fim Modal de spinner de carregamento -->
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-inner">
+                <div class="footer-content">
+                    <span class="bigger-120">
+                        <span class="blue bolder">Tribunal de Contas do Estado do Paraná</span>
+                        - Sistema Integra - 2026 &copy;
+                    </span>
+                    <br />
+                    <span class="smaller-90">
+                        <span class="blue">Versão: </span> 2026.3.4.1
+                    </span>
+                </div>
+            </div>
+        </div>
+        <a href="#" id="btn-scroll-up" class="btn-scroll-up btn btn-sm btn-inverse">
+            <i class="ace-icon fa fa-angle-double-up icon-only bigger-110"></i>
+        </a>
+    </div>
+</body>
+
+</html>

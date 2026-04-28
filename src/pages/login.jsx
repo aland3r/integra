@@ -8,27 +8,40 @@ export function Login({ onSuccess }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#f4f4f0",
+        backgroundImage: "url('/Background.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        filter: "none",
+        position: "relative",
       }}
     >
       <div
         style={{
-          backgroundColor: "#fff",
-          padding: "40px",
-          borderRadius: "12px",
-          boxShadow: "0 2px 20px rgba(0,0,0,0.08)",
-          width: "100%",
-          maxWidth: "380px",
+          position: "absolute",
+          inset: 0,
+          backdropFilter: "blur(6px)",
+          WebkitBackdropFilter: "blur(6px)",
+        }}
+      />
+      <div
+        style={{
+          position: "relative",
+          backgroundColor: "#ffffff",
+          opacity: 0.8,
+          padding: "40px 20px",
+          boxShadow: "inset 0 0 8px 2px #E0EDFF",
+          width: "450px",
+          height: "380px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
         }}
       >
-        <div style={{ marginBottom: "28px" }}>
-          <h1 style={{ fontSize: "22px", fontWeight: "600", margin: "0 0 4px" }}>
-            INTEGRA
-          </h1>
-          <p style={{ fontSize: "14px", color: "#888", margin: 0 }}>
-            Acesse sua conta para continuar
-          </p>
-        </div>
+        <img
+          src="/logoTC.png"
+          alt="TCEPR"
+          style={{ width: "288px", height: "91px" , marginBottom: "28px" }}
+        />
         <LoginForm onSuccess={onSuccess} />
       </div>
     </div>

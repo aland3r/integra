@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./lib/supabaseClient";
 import { Login } from "./pages/Login";
+import { AppLayout } from "./components/layout/AppLayout";
+import { Demandas } from "./pages/demandas";
+
+const PAGES = {
+  demandas: <Demandas />,
+};
 
 export default function App() {
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState("demandas");
 
   useEffect(() => {
-    // Verifica sessão ativa ao carregar
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setLoading(false);
     });
 
-    // Escuta mudanças de autenticação (login/logout)
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session);
     });
@@ -21,14 +26,13 @@ export default function App() {
     return () => listener.subscription.unsubscribe();
   }, []);
 
-  if (loading) return <p style={{ padding: "2rem" }}>Carregando...</p>;
+  if (loading) return null;
 
   if (!session) return <Login onSuccess={(data) => setSession(data.session)} />;
 
   return (
-    <div style={{ padding: "2rem" }}>
-      <h1>Bem-vindo, {session.user.email}</h1>
-      <button onClick={() => supabase.auth.signOut()}>Sair</button>
-    </div>
+    <AppLayout session={session} currentPage={currentPage} onNavigate={setCurrentPage}>
+      {PAGES[currentPage] ?? <Demandas />}
+    </AppLayout>
   );
 }
