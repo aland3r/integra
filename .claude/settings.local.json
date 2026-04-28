@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(.venv/Scripts/python scripts/convert_transcripts.py)"
+      "Bash(.venv/Scripts/python scripts/convert_transcripts.py)",
+      "Bash(python -m pip install \"fastapi[standard]\" python-dotenv)"
     ]
   }
 }
