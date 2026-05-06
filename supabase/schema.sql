@@ -1,0 +1,22 @@
+-- Integra TCPR — schema de referência (tabelas já existem no Supabase)
+-- Este arquivo documenta a estrutura real das tabelas.
+
+-- ── Plano (PAF) ───────────────────────────────────────────────────────────
+-- idPlano       int2  PK
+-- dsPlano       text  (descrição/título do plano)
+-- anoExercicio  int4  (ano de exercício)
+
+-- ── Demanda ───────────────────────────────────────────────────────────────
+-- idDemanda            int2       PK
+-- dsDemanda            text       (descrição da demanda)
+-- idTipoOrigemDemanda  int8       (FK → tipo de origem)
+-- idMatrizPlanejamento int8       (FK → matriz de planejamento)
+-- idEquipeResponsavel  int2       (FK → equipe responsável / unidade)
+-- idVisibilidade       int2       (FK → visibilidade)
+-- fUtilizaPlanejamento int2       (flag utiliza planejamento)
+-- dtConclusao          timestamp  (data de conclusão; null = em andamento)
+-- idPlano              int2       (FK → Plano)
+-- idFuncao             int2       (FK → função de governo)
+-- dthrExclusao         timestamp  (exclusão lógica; null = ativo)
+-- nmResponsaveis       text       (nomes dos responsáveis)
+-- nrAnoExercicio       int        (ano de exercício da demanda)

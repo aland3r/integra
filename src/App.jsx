@@ -3,9 +3,11 @@ import { supabase } from "./lib/supabaseClient";
 import { Login } from "./pages/Login";
 import { AppLayout } from "./components/layout/AppLayout";
 import { Demandas } from "./pages/demandas";
+import { Planos } from "./pages/planos";
 
 const PAGES = {
   demandas: <Demandas />,
+  planos:   <Planos />,
 };
 
 export default function App() {

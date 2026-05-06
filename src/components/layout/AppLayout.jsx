@@ -3,23 +3,24 @@ import { UserMenu } from "./UserMenu";
 
 function IntegraLogo() {
   return (
-    <img src="/logo_integra.png" alt="INTEGRA" style={{ height: "52px", display: "block", float: "left" }} />
-  );
-}
-
-function TcePrIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 58 55" fill="none" style={{ flexShrink: 0 }}>
-      <polygon points="4,12 4,43 29,55 29,0" fill="#1a5c9a" />
-      <polygon points="4,12 29,0 54,20 29,28" fill="#4a9fd4" />
-      <polygon points="4,43 29,55 54,35 29,28" fill="#1e6db5" />
-      <polygon points="29,28 54,20 54,35" fill="#70c0e8" />
-    </svg>
+    <a
+      href="/"
+      style={{
+        display: "block",
+        float: "left",
+        width: "179px",
+        height: "50px",
+        backgroundImage: "url('/logo_integra.png')",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "contain",
+        backgroundPosition: "center left",
+      }}
+    />
   );
 }
 
 const NAV_ITEMS = [
-  { id: "tcepr",          label: "TCEPR",                  icon: <TcePrIcon /> },
+  { id: "tcepr",          label: null,                     icon: <img src="/logo_TCEpequenoCinza.png" alt="TCEPR" style={{ width: "84px", height: "29px", display: "block" }} /> },
   { id: "planos",         label: "Planos de Fiscalização", icon: <i className="fa fa-book" /> },
   { id: "demandas",       label: "Demandas",               icon: <i className="fa fa-inbox" /> },
   { id: "acordao",        label: "Acórdão",                icon: <i className="fa fa-balance-scale" /> },
@@ -36,9 +37,7 @@ export function AppLayout({ session, currentPage, onNavigate, children }) {
       <div id="navbarTC" className="navbarTC navbar-default">
         <div className="navbar-container" id="navbar-container">
           <div className="navbar-header pull-left">
-            <a href="/" className="navbar-brand">
-              <IntegraLogo />
-            </a>
+            <IntegraLogo />
           </div>
           <div className="navbar-buttons navbar-header pull-right" role="navigation" id="navbarUsuario">
             <ul className="nav">
@@ -60,10 +59,14 @@ export function AppLayout({ session, currentPage, onNavigate, children }) {
                   className={currentPage === item.id ? "active" : ""}
                 >
                   <a onClick={() => onNavigate(item.id)}>
-                    <span className="menu-icon">{item.icon}</span>
-                    <span className="menu-text">{item.label}</span>
-                    {currentPage === item.id && <b className="arrow" />}
+                    {item.label === null ? item.icon : (
+                      <>
+                        <span className="menu-icon">{item.icon}</span>
+                        <span className="menu-text">{item.label}</span>
+                      </>
+                    )}
                   </a>
+                  <b className="arrow" />
                 </li>
               ))}
             </ul>
@@ -72,7 +75,7 @@ export function AppLayout({ session, currentPage, onNavigate, children }) {
               id="sidebar-collapse"
               onClick={() => setCollapsed(true)}
             >
-              «
+              <i className="fa fa-angle-double-left" />
             </div>
           </div>
         )}
