@@ -1,15 +1,20 @@
 import { useState } from "react";
 import { UserMenu } from "./UserMenu";
 
+const PAGE_BREADCRUMBS = {
+  demandas: "Demandas",
+  planos:   "Planos de Fiscalização",
+};
+
 function IntegraLogo() {
   return (
     <a
       href="/"
       style={{
         display: "block",
-        float: "left",
-        width: "179px",
-        height: "50px",
+        width: "167px",
+        height: "52px",
+        marginTop: "1.667px",
         backgroundImage: "url('/logo_integra.png')",
         backgroundRepeat: "no-repeat",
         backgroundSize: "contain",
@@ -93,6 +98,15 @@ export function AppLayout({ session, currentPage, onNavigate, children }) {
         {/* main-content */}
         <div className="main-content">
           <div className="main-content-inner">
+            <div className="breadcrumbs" id="breadcrumbs">
+              <i className="fa fa-home" style={{ fontSize: "22px", color: "#333", minWidth: "30px", textAlign: "center" }} />
+              <ul className="breadcrumb">
+                <li><a href="#">Inicio</a></li>
+                {PAGE_BREADCRUMBS[currentPage] && (
+                  <li className="active">{PAGE_BREADCRUMBS[currentPage]}</li>
+                )}
+              </ul>
+            </div>
             {children}
           </div>
 

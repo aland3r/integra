@@ -3,7 +3,8 @@
     "allow": [
       "Bash(.venv/Scripts/python scripts/convert_transcripts.py)",
       "Bash(python -m pip install \"fastapi[standard]\" python-dotenv)",
-      "Bash(npm list *)"
+      "Bash(npm list *)",
+      "Bash(gh auth *)"
     ]
   }
 }

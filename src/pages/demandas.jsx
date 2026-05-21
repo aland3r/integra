@@ -20,7 +20,7 @@ function situacao(row) {
 }
 
 function DemandaRow({ row }) {
-  const td = { padding: "8px 4px", border: "1px solid #ddd", fontSize: "11px", fontWeight: 300 };
+  const td = { padding: "8px 4px", border: "1px solid #ddd", fontSize: "11px", fontWeight: 400 };
   return (
     <tr>
       <td style={td}>{row.dsGrupo}</td>
@@ -34,9 +34,15 @@ function DemandaRow({ row }) {
       <td style={td}>{row.nmResponsaveis}</td>
       <td style={{ ...td, textAlign: "center" }}>
         <div style={{ display: "flex", gap: "6px", justifyContent: "center" }}>
-          <i className="fa fa-eye"    style={{ color: "#438eb9", cursor: "pointer", fontSize: "13px" }} title="Visualizar" />
-          <i className="fa fa-pencil" style={{ color: "#438eb9", cursor: "pointer", fontSize: "13px" }} title="Editar" />
-          <i className="fa fa-trash"  style={{ color: "#438eb9", cursor: "pointer", fontSize: "13px" }} title="Excluir" />
+          <span className="action-tooltip" data-tooltip="Visualizar Demanda">
+            <i className="fa fa-search" style={{ color: "#438eb9", cursor: "pointer", fontSize: "16px" }} />
+          </span>
+          <span className="action-tooltip" data-tooltip="Configurar">
+            <i className="fa fa-cog" style={{ color: "#438eb9", cursor: "pointer", fontSize: "16px" }} />
+          </span>
+          <span className="action-tooltip" data-tooltip="Executar">
+            <i className="fa fa-play" style={{ color: "#438eb9", cursor: "pointer", fontSize: "16px" }} />
+          </span>
         </div>
       </td>
     </tr>
@@ -46,9 +52,7 @@ function DemandaRow({ row }) {
 function DemandaGrid({ title, rows, loading }) {
   return (
     <div className="panel panel-default">
-      <div className="panel-heading">
-        <h2 className="panel-title">{title}</h2>
-      </div>
+
       <div className="panel-body" style={{ padding: 0 }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px" }}>
           <thead>
@@ -60,7 +64,7 @@ function DemandaGrid({ title, rows, loading }) {
                     backgroundColor: "#438eb9",
                     color: "#fff",
                     border: "1px solid #367294",
-                    padding: "8px 30px 8px 4px",
+                    padding: "17px 4px",
                     fontWeight: "700",
                     fontSize: "12px",
                     textAlign: "left",
@@ -106,14 +110,6 @@ export function Demandas() {
 
   return (
     <>
-      <div className="breadcrumbs" id="breadcrumbs">
-        <i className="fa fa-home" style={{ fontSize: "22px", color: "#777", minWidth: "30px", textAlign: "center" }} />
-        <ul className="breadcrumb">
-          <li><a href="#">Inicio</a></li>
-          <li className="active">Demandas</li>
-        </ul>
-      </div>
-
       <div className="page-content">
         <div className="row">
           <div className="col-xs-12">

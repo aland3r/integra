@@ -4,7 +4,7 @@
 .navbarTC {
   position: fixed;
   top: 0; left: 0; right: 0;
-  height: 55px;
+  height: 60px;
   background-color: #ffffff;
   border-bottom: 5px solid #438eb9;
   z-index: 1030;
@@ -43,7 +43,7 @@
 .sidebar {
   width: 190px;
   min-height: calc(100vh - 60px);
-  background-color: #fff;
+  background-color: #f2f2f2;
   border-right: 1px solid #e0e0e0;
   flex-shrink: 0;
   display: flex;
@@ -59,6 +59,7 @@
 .nav-list > li {
   list-style: none;
   position: relative;
+  border-bottom: 1px solid #e5e5e5;
 }
 .nav-list > li > a {
   display: flex;
@@ -122,7 +123,7 @@
 /* ── Layout: main-content ── */
 .main-content {
   flex: 1;
-  background-color: #f5f5f5;
+  background-color: #fff;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -137,14 +138,15 @@
 .breadcrumbs {
   background-color: #fff;
   border-bottom: 1px solid #e5e5e5;
-  padding: 7px 10px;
+  padding: 0 10px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 .breadcrumbs .fa-home {
   font-size: 22px;
-  color: #777;
+  color: #333;
   margin-right: 4px;
 }
 .breadcrumb {
@@ -159,7 +161,7 @@
 }
 .breadcrumb > li { display: inline; }
 .breadcrumb > li + li:before {
-  content: "›";
+  content: ">";
   padding: 0 5px;
   color: #aaa;
 }
@@ -203,33 +205,73 @@
 
 /* ── Nav tabs (Bootstrap 3 style) ── */
 .nav-tabs {
-  border-bottom: 1px solid #dddddd;
+  border-bottom: 1px solid #c5d0dc;
   padding-left: 0;
   margin-bottom: 0;
   list-style: none;
   display: flex;
+  align-items: stretch;
+  width: 100%;
 }
-.nav-tabs > li { margin-bottom: -1px; }
+.nav-tabs > li {
+  margin-bottom: -1px;
+  margin-right: -1px;
+  display: flex;
+  flex-direction: column;
+}
 .nav-tabs > li > a {
-  display: block;
-  padding: 8px 15px;
-  margin-right: 2px;
-  border: 1px solid transparent;
-  border-radius: 4px 4px 0 0;
-  color: #438eb9;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  min-height: 51px;
+  border: 1px solid #c5d0dc;
+  border-radius: 0;
+  color: #999999;
   text-decoration: none;
   background-color: transparent;
   cursor: pointer;
 }
-.nav-tabs > li > a:hover { background-color: #eeeeee; border-color: #eee #eee #ddd; }
-.nav-tabs > li > a h6 { margin: 0; font-size: 12px; }
+.nav-tabs > li > a:hover { background-color: #eeeeee; color: #438eb9; }
+.nav-tabs > li > a h6 { margin: 0; font-size: 13px; }
+.nav-tabs > li.active {
+  position: relative;
+  z-index: 1;
+}
 .nav-tabs > li.active > a,
 .nav-tabs > li.active > a:hover {
-  color: #555;
+  color: #438eb9;
   background-color: #fff;
-  border: 1px solid #ddd;
-  border-bottom-color: transparent;
+  border: 1px solid #c5d0dc;
+  border-top: 4px solid #3f9ece;
+  border-bottom-color: #fff;
+  box-shadow: 0 -2px 3px rgba(0, 0, 0, 0.15);
   cursor: default;
+}
+
+/* ── Tooltip de ação ── */
+.action-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.action-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 100;
+}
+.action-tooltip:hover::after {
+  opacity: 1;
 }
 
 /* ── Tab content ── */
@@ -287,7 +329,7 @@ h4, h5, h6 {
   margin-top: 10px;
   margin-bottom: 10px;
 }
-h2 { font-size: 30px; }
+h2 { font-size: 26px; }
 h3 { font-size: 24px; }
 h4 { font-size: 18px; }
 h5 { font-size: 13px; }
@@ -317,7 +359,7 @@ table {
 }
 th { text-align: left; }
 td, th { padding: 0; }
-td { font-size: 11px; font-weight: 300; }
+td { font-size: 11px; font-weight: 400; }
 td strong { font-weight: 700; }
 
 .table > thead > tr > th,
@@ -409,51 +451,6 @@ button, select { text-transform: none; }
   padding-left: 0;
   list-style: none;
 }
-.nav-tabs {
-  border-bottom: 1px solid #dddddd;
-}
-.nav-tabs > li {
-  float: left;
-  margin-bottom: -1px;
-}
-.nav-tabs > li > a {
-  margin-right: 2px;
-  line-height: 1.42857143;
-  border: 1px solid transparent;
-  border-radius: 4px 4px 0 0;
-  display: block;
-  padding: 10px 15px;
-  text-decoration: none;
-  color: #438eb9;
-}
-.nav-tabs > li > a:hover {
-  background-color: #eeeeee;
-  border-color: #eeeeee #eeeeee #dddddd;
-}
-.nav-tabs > li.active > a,
-.nav-tabs > li.active > a:hover,
-.nav-tabs > li.active > a:focus {
-  color: #555555;
-  background-color: #ffffff;
-  border: 1px solid #dddddd;
-  border-bottom-color: transparent;
-  cursor: default;
-}
-
-/* Breadcrumb */
-.breadcrumb {
-  padding: 8px 15px;
-  margin-bottom: 20px;
-  list-style: none;
-  background-color: #f5f5f5;
-  border-radius: 4px;
-}
-.breadcrumb > li + li:before {
-  content: "/ ";
-  padding: 0 5px;
-  color: #cccccc;
-}
-.breadcrumb > .active { color: #777777; }
 
 /* Forms */
 .form-control {

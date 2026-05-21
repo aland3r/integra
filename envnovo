@@ -1,0 +1,36 @@
+
+
+# ========================================
+# Configurações do SQL Server (API Auth)
+# ========================================
+
+# ┌─────────────────────────────────────────┐
+# │  OPÇÃO 1: SQL Server no Docker (Local)  │
+# └─────────────────────────────────────────┘
+# Use estas configurações quando rodar docker-compose
+DB_SERVER=audia-sqlserver
+DB_DATABASE=audia
+DB_USER=sa
+DB_PASSWORD=AudiaTCE@2026!
+
+# ┌─────────────────────────────────────────┐
+# │  OPÇÃO 2: SQL Server Externo            │
+# └─────────────────────────────────────────┘
+# Descomente e configure se usar SQL Server existente
+# DB_SERVER=10.17.204.85
+# DB_SERVER=nome-do-servidor.tce.pr.gov.br
+# DB_DATABASE=SEU_BANCO_DE_DADOS
+# DB_USER=seu_usuario
+# DB_PASSWORD=sua_senha
+
+# Para usar Windows Authentication, comente DB_USER e DB_PASSWORD
+
+# Configurações de segurança
+DB_ENCRYPT=false
+DB_TRUST_CERTIFICATE=true
+
+# Notas:
+# - DB_ENCRYPT=true para Azure ou conexões externas
+# - DB_TRUST_CERTIFICATE=true em desenvolvimento/rede interna
+# - Crie um arquivo .env (sem .example) com suas credenciais reais
+# - O arquivo .env já está no .gitignore (não será commitado)

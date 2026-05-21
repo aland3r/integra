@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabaseClient";
+import { api } from "../lib/apiClient";
 
 export function useDemandas() {
   const [ativas, setAtivas] = useState([]);
@@ -9,33 +9,28 @@ export function useDemandas() {
 
   useEffect(() => {
     async function fetchAll() {
-      const [{ data: demandas, error: errD }, { data: grupos, error: errG }] = await Promise.all([
-        supabase
-          .from("Demanda")
-          .select("*, Funcao(dsFuncao), TipoOrigemDemanda(dsTipoOrigemDemanda)")
-          .is("dthrExclusao", null)
-          .order("idDemanda", { ascending: false }),
-        supabase.from("Grupo").select("idGrupo, dsGrupo"),
-      ]);
+      try {
+        const [demandas, grupos] = await Promise.all([
+          api.get("/demandas"),
+          api.get("/grupos"),
+        ]);
 
-      if (errD) { setError(errD.message); setLoading(false); return; }
+        const grupoMap = Object.fromEntries(grupos.map((g) => [g.idGrupo, g.dsGrupo]));
 
-      console.log("Grupo data:", grupos, "Grupo error:", errG);
+        const rows = demandas.map((d) => ({
+          ...d,
+          dsGrupo: grupoMap[d.idEquipeResponsavel] ?? "",
+          Funcao: { dsFuncao: d.dsFuncao },
+          TipoOrigemDemanda: { dsTipoOrigemDemanda: d.dsTipoOrigemDemanda },
+        }));
 
-      const grupoMap = Object.fromEntries(
-        (grupos ?? []).map((g) => [g.idGrupo, g.dsGrupo])
-      );
-      console.log("grupoMap:", grupoMap);
-      console.log("idEquipeResponsavel samples:", (demandas ?? []).slice(0, 3).map(d => d.idEquipeResponsavel));
-
-      const rows = (demandas ?? []).map((d) => ({
-        ...d,
-        dsGrupo: grupoMap[d.idEquipeResponsavel] ?? "",
-      }));
-
-      setAtivas(rows.filter((d) => !d.dtConclusao));
-      setConcluidas(rows.filter((d) => !!d.dtConclusao));
-      setLoading(false);
+        setAtivas(rows.filter((d) => !d.dtConclusao));
+        setConcluidas(rows.filter((d) => !!d.dtConclusao));
+      } catch (e) {
+        setError(e.message);
+      } finally {
+        setLoading(false);
+      }
     }
 
     fetchAll();

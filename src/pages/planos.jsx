@@ -41,14 +41,6 @@ export function Planos() {
 
   return (
     <>
-      <div className="breadcrumbs" id="breadcrumbs">
-        <i className="fa fa-home" style={{ fontSize: "22px", color: "#777", minWidth: "30px", textAlign: "center" }} />
-        <ul className="breadcrumb">
-          <li><a href="#">Inicio</a></li>
-          <li className="active">Planos de Fiscalização</li>
-        </ul>
-      </div>
-
       <div className="page-content">
         <div className="row">
           <div className="col-xs-12">

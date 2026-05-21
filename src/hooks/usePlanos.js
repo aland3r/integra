@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabaseClient";
+import { api } from "../lib/apiClient";
 
 export function usePlanos() {
   const [planos, setPlanos] = useState([]);
@@ -7,15 +7,10 @@ export function usePlanos() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    supabase
-      .from("Plano")
-      .select("*")
-      .order("anoExercicio", { ascending: false })
-      .then(({ data, error }) => {
-        if (error) setError(error.message);
-        else setPlanos(data ?? []);
-        setLoading(false);
-      });
+    api.get("/planos")
+      .then((data) => setPlanos(data))
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
   }, []);
 
   return { planos, loading, error };

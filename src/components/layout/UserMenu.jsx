@@ -1,14 +1,12 @@
 import { useState, useRef, useEffect } from "react";
-import { supabase } from "../../lib/supabaseClient";
+import { useAuth } from "../../hooks/useAuth";
 
 export function UserMenu({ session }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const { signOut } = useAuth();
 
-  const userName = session?.user?.email
-    ?.split("@")[0]
-    ?.replace(/\./g, " ")
-    ?.toUpperCase() ?? "";
+  const userName = session?.matricula ?? "";
 
   useEffect(() => {
     function handleClickOutside(e) {
@@ -19,10 +17,6 @@ export function UserMenu({ session }) {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  async function handleSignOut() {
-    await supabase.auth.signOut();
-  }
 
   return (
     <li className="light-blue" ref={dropdownRef} style={{ position: "relative" }}>
@@ -67,7 +61,7 @@ export function UserMenu({ session }) {
         }}>
           <li>
             <a
-              onClick={handleSignOut}
+              onClick={signOut}
               style={{
                 display: "flex",
                 alignItems: "center",
